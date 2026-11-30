@@ -9,7 +9,7 @@
 В Neovim 0.12 добавьте в `init.lua`, подставив адрес своего репозитория:
 
 ```lua
-vim.pack.add({ "https://github.com/USERNAME/cyan-light.nvim" })
+vim.pack.add({ "https://github.com/stasm-skypro/cyan-light.nvim" })
 vim.opt.termguicolors = true
 vim.cmd.colorscheme("cyan-light")
 ```
