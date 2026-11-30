@@ -9,7 +9,7 @@ function M.load(name, italic)
 
   local shade00, shade01, shade02, shade03 = "#ffffff", "#dadde8", "#c1c6d9", "#a9b0ca"
   local shade04, shade05, shade06, shade07 = "#525c85", "#434b6c", "#343a54", "#25293c"
-  local popup, inlay = "#e6e8f0", "#9199bb"
+  local inlay = "#9199bb"
   local faint_blue, lighter_blue, light_blue = "#e8eef1", "#d0eaff", "#99ccff"
   local cursor_blue, blue, dark_blue, darker_blue = "#80bfff", "#0073e6", "#185b93", "#000080"
   local purple, green, green_blue = "#660e7a", "#00733b", "#458383"
@@ -19,31 +19,32 @@ function M.load(name, italic)
 
   local highlights = {
     Normal = { fg = shade07, bg = shade00 },
-    NormalFloat = { fg = shade04, bg = popup },
-    FloatBorder = { fg = shade04, bg = popup },
-    FloatTitle = { fg = shade07, bg = popup, bold = true },
+    NormalNC = { link = "Normal" },
+    NormalFloat = { fg = shade04, bg = shade00 },
+    FloatBorder = { fg = shade04, bg = shade00 },
+    FloatTitle = { fg = shade07, bg = shade00, bold = true },
     Cursor = { fg = shade07, bg = cursor_blue },
     CyanLightInsertCursor = { fg = shade07, bg = "#5dce87" },
     CyanLightSelectCursor = { fg = shade07, bg = "#ed9cff" },
     MatchParen = { fg = shade00, bg = shade04 },
     Visual = { bg = lighter_blue },
-    CursorLine = { bg = faint_blue },
-    CursorColumn = { bg = faint_blue },
+    CursorLine = { bg = shade00 },
+    CursorColumn = { bg = shade00 },
     LineNr = { fg = shade03 },
-    CursorLineNr = { fg = shade04, bg = faint_blue, bold = true },
+    CursorLineNr = { fg = shade04, bg = shade00, bold = true },
     SignColumn = { fg = shade03, bg = shade00 },
     FoldColumn = { fg = shade03, bg = shade00 },
     Folded = { fg = shade04, bg = faint_blue },
     ColorColumn = { bg = shade01 },
-    StatusLine = { fg = shade06, bg = shade01 },
+    StatusLine = { fg = shade06, bg = shade00 },
     StatusLineNC = { fg = shade04, bg = shade00 },
     WinSeparator = { fg = shade04, bg = shade00 },
-    TabLine = { fg = shade05, bg = shade01 },
-    TabLineFill = { bg = shade01 },
+    TabLine = { fg = shade05, bg = shade00 },
+    TabLineFill = { bg = shade00 },
     TabLineSel = { fg = shade07, bg = light_blue },
-    Pmenu = { fg = shade05, bg = popup },
+    Pmenu = { fg = shade05, bg = shade00 },
     PmenuSel = { fg = shade07, bg = light_blue },
-    PmenuSbar = { bg = shade01 },
+    PmenuSbar = { bg = shade00 },
     PmenuThumb = { bg = shade02 },
     WildMenu = { link = "PmenuSel" },
     Search = { fg = shade07, bg = lighter_blue },
