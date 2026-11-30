@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Neovim local log and swap files
+nvim.log
+*.swp
+*.swo
+*.swn
+

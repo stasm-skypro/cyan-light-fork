@@ -1,0 +1,153 @@
+-- Port of Helix's cyan_light by Abderrahmane Tahri Jouti,
+-- adapted from Olga Berdnikova's Cyan Light theme for JetBrains.
+local M = {}
+
+function M.load(name, italic)
+  vim.o.background = "light"
+  vim.cmd("highlight clear")
+  vim.g.colors_name = name
+
+  local shade00, shade01, shade02, shade03 = "#ffffff", "#dadde8", "#c1c6d9", "#a9b0ca"
+  local shade04, shade05, shade06, shade07 = "#525c85", "#434b6c", "#343a54", "#25293c"
+  local popup, inlay = "#e6e8f0", "#9199bb"
+  local faint_blue, lighter_blue, light_blue = "#e8eef1", "#d0eaff", "#99ccff"
+  local cursor_blue, blue, dark_blue, darker_blue = "#80bfff", "#0073e6", "#185b93", "#000080"
+  local purple, green, green_blue = "#660e7a", "#00733b", "#458383"
+  local yellow, dark_yellow = "#808000", "#7a7a43"
+  local orange, red, dark_red = "#f49810", "#d90016", "#7f0000"
+  local gutter_green, gutter_blue, gutter_red = "#c9dec1", "#c3d6e8", "#ebbcbc"
+
+  local highlights = {
+    Normal = { fg = shade07, bg = shade00 },
+    NormalFloat = { fg = shade04, bg = popup },
+    FloatBorder = { fg = shade04, bg = popup },
+    FloatTitle = { fg = shade07, bg = popup, bold = true },
+    Cursor = { fg = shade07, bg = cursor_blue },
+    CyanLightInsertCursor = { fg = shade07, bg = "#5dce87" },
+    CyanLightSelectCursor = { fg = shade07, bg = "#ed9cff" },
+    MatchParen = { fg = shade00, bg = shade04 },
+    Visual = { bg = lighter_blue },
+    CursorLine = { bg = faint_blue },
+    CursorColumn = { bg = faint_blue },
+    LineNr = { fg = shade03 },
+    CursorLineNr = { fg = shade04, bg = faint_blue, bold = true },
+    SignColumn = { fg = shade03, bg = shade00 },
+    FoldColumn = { fg = shade03, bg = shade00 },
+    Folded = { fg = shade04, bg = faint_blue },
+    ColorColumn = { bg = shade01 },
+    StatusLine = { fg = shade06, bg = shade01 },
+    StatusLineNC = { fg = shade04, bg = shade00 },
+    WinSeparator = { fg = shade04, bg = shade00 },
+    TabLine = { fg = shade05, bg = shade01 },
+    TabLineFill = { bg = shade01 },
+    TabLineSel = { fg = shade07, bg = light_blue },
+    Pmenu = { fg = shade05, bg = popup },
+    PmenuSel = { fg = shade07, bg = light_blue },
+    PmenuSbar = { bg = shade01 },
+    PmenuThumb = { bg = shade02 },
+    WildMenu = { link = "PmenuSel" },
+    Search = { fg = shade07, bg = lighter_blue },
+    IncSearch = { fg = shade07, bg = light_blue },
+    CurSearch = { link = "IncSearch" },
+    Directory = { fg = blue },
+    NonText = { fg = shade03 },
+    Whitespace = { link = "NonText" },
+    SpecialKey = { link = "NonText" },
+    EndOfBuffer = { fg = shade03 },
+    ErrorMsg = { fg = red },
+    WarningMsg = { fg = orange },
+    MoreMsg = { fg = green },
+    Question = { fg = blue },
+    Title = { fg = purple },
+    Comment = { fg = "#808080" },
+    Constant = { fg = darker_blue },
+    Boolean = { fg = blue },
+    Character = { fg = blue },
+    Number = { fg = blue },
+    Float = { link = "Number" },
+    String = { fg = green },
+    Identifier = { fg = green_blue },
+    Function = { fg = shade07 },
+    Statement = { fg = darker_blue },
+    Keyword = { link = "Statement" },
+    Operator = { fg = shade06 },
+    Label = { fg = darker_blue, underline = true },
+    PreProc = { fg = darker_blue },
+    Macro = { fg = yellow },
+    Type = { fg = shade07 },
+    Special = { fg = shade06 },
+    Delimiter = { fg = shade06 },
+    SpecialChar = { fg = dark_red },
+    Tag = { fg = darker_blue },
+    Underlined = { fg = dark_blue, underline = true },
+    Todo = { fg = purple, bold = true },
+    Error = { fg = red, undercurl = true, sp = red },
+    Added = { fg = green },
+    Changed = { fg = blue },
+    Removed = { fg = red },
+    DiffAdd = { bg = gutter_green },
+    DiffChange = { bg = gutter_blue },
+    DiffDelete = { bg = gutter_red },
+    DiffText = { fg = shade07, bg = light_blue },
+    DiagnosticError = { fg = red },
+    DiagnosticWarn = { fg = orange },
+    DiagnosticInfo = { fg = light_blue },
+    DiagnosticHint = { fg = shade04 },
+    DiagnosticOk = { fg = green },
+    DiagnosticUnderlineError = { undercurl = true, sp = red },
+    DiagnosticUnderlineWarn = { undercurl = true, sp = orange },
+    DiagnosticUnderlineInfo = { underline = true, sp = light_blue },
+    DiagnosticUnderlineHint = { underline = true, sp = shade04 },
+    DiagnosticUnnecessary = { fg = inlay },
+    DiagnosticDeprecated = { strikethrough = true },
+    LspInlayHint = { fg = inlay },
+    LspReferenceText = { bg = faint_blue },
+    LspReferenceRead = { link = "LspReferenceText" },
+    LspReferenceWrite = { link = "LspReferenceText" },
+
+    ["@attribute"] = { fg = blue },
+    ["@type.builtin"] = { link = "Type" },
+    ["@constructor"] = { link = "Type" },
+    ["@constant.builtin"] = { link = "Constant" },
+    ["@string.regexp"] = { fg = blue },
+    ["@string.escape"] = { link = "SpecialChar" },
+    ["@string.special"] = { fg = dark_red, underline = true },
+    ["@variable"] = { link = "Identifier" },
+    ["@variable.builtin"] = { fg = darker_blue },
+    ["@variable.parameter"] = { fg = purple },
+    ["@variable.member"] = { fg = purple },
+    ["@module"] = { fg = darker_blue },
+    ["@function.method"] = { fg = dark_yellow },
+    ["@function.macro"] = { link = "Macro" },
+    ["@function.builtin"] = { fg = shade07, italic = italic },
+    ["@tag.attribute"] = { link = "@attribute" },
+    ["@tag.delimiter"] = { link = "Delimiter" },
+    ["@punctuation"] = { link = "Delimiter" },
+    ["@markup.strong"] = { fg = shade06, bold = true },
+    ["@markup.italic"] = { fg = shade06, italic = italic },
+    ["@markup.strikethrough"] = { fg = shade06, strikethrough = true },
+    ["@markup.heading"] = { link = "Title" },
+    ["@markup.list"] = { fg = darker_blue },
+    ["@markup.link"] = { fg = dark_blue },
+    ["@markup.link.label"] = { link = "Underlined" },
+    ["@markup.link.url"] = { fg = shade06 },
+    ["@markup.quote"] = { fg = green },
+    ["@markup.raw"] = { fg = green },
+    ["@diff.plus"] = { link = "Added" },
+    ["@diff.delta"] = { link = "Changed" },
+    ["@diff.minus"] = { link = "Removed" },
+
+    ["@lsp.type.namespace"] = { link = "@module" },
+    ["@lsp.type.enumMember"] = { fg = purple },
+    ["@lsp.type.parameter"] = { link = "@variable.parameter" },
+    ["@lsp.type.property"] = { link = "@variable.member" },
+    ["@lsp.type.decorator"] = { link = "@attribute" },
+    ["@lsp.typemod.function.defaultLibrary"] = { link = "@function.builtin" },
+  }
+
+  for group, style in pairs(highlights) do
+    vim.api.nvim_set_hl(0, group, style)
+  end
+end
+
+return M
